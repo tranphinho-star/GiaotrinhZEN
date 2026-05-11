@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Giáo trình đào tạo lập trình và điều chỉnh PLC Omron ZEN - 10 chương từ cơ bản đến nâng cao.">
+    <title>Giáo Trình Đào Tạo Omron ZEN</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <script>
+        if (sessionStorage.getItem('zen_logged_in') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <a href="index.html" class="navbar__brand">
+            <span class="logo-icon">ZEN</span>
+            <span>Giáo Trình Omron ZEN</span>
+        </a>
+        <div class="navbar__nav">
+            <a href="index.html" class="navbar__link navbar__link--active">Trang chủ</a>
+            <a href="chapter-1.html" class="navbar__link ">Bắt đầu học</a>
+            <a href="login.html" class="navbar__link navbar__link--logout" title="Đăng xuất">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Đăng xuất
+            </a>
+        </div>
+    </nav>
+
+    
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero__badge">
+        <span class="dot"></span>
+        Phiên bản 2026 — Giáo trình đào tạo nội bộ
+    </div>
+    <h1 class="hero__title">
+        Đào Tạo Lập Trình<br>
+        <span class="gradient-text">Omron ZEN</span>
+    </h1>
+    <p class="hero__subtitle">
+        Giáo trình toàn diện gồm 10 chương — từ giới thiệu phần cứng, lập trình Ladder Logic,
+        đến ứng dụng Timer/Counter và phần mềm ZEN Support Software.
+        Mỗi chương có sơ đồ minh họa chi tiết và bài tập thực hành.
+    </p>
+    <div class="hero__stats">
+        <div class="hero__stat">
+            <div class="hero__stat-number">10</div>
+            <div class="hero__stat-label">Chương</div>
+        </div>
+        <div class="hero__stat">
+            <div class="hero__stat-number">50+</div>
+            <div class="hero__stat-label">Sơ đồ</div>
+        </div>
+        <div class="hero__stat">
+            <div class="hero__stat-number">20+</div>
+            <div class="hero__stat-label">Bài tập</div>
+        </div>
+    </div>
+</section>
+
+<!-- Chapters Grid -->
+<section class="chapters-section">
+    <div class="section-header">
+        <h2 class="section-header__title">📚 Danh sách chương</h2>
+        <p class="section-header__subtitle">Chọn chương để bắt đầu học. Khuyến khích học theo thứ tự từ chương 1.</p>
+    </div>
+    <div class="chapters-grid">
+        
+        <a href="chapter-1.html" class="chapter-card" style="animation-delay: 0.0s">
+            <div class="chapter-card__icon">🔌</div>
+            <div class="chapter-card__number">Chương 1</div>
+            <div class="chapter-card__title">Giới thiệu Omron ZEN</div>
+            <div class="chapter-card__desc">Tổng quan về bộ điều khiển lập trình Omron ZEN, các model phổ biến, ưu điểm và ứng dụng trong công nghiệp.</div>
+            <div class="chapter-card__arrow">Bắt đầu học →</div>
+        </a>
+        <a href="chapter-2.html" class="chapter-card" style="animation-delay: 0.08s">
+            <div class="chapter-card__icon">🔧</div>
+            <div class="chapter-card__number">Chương 2</div>
+            <div class="chapter-card__title">Phần cứng & Đấu nối</div>
+            <div class="chapter-card__desc">Tìm hiểu chi tiết phần cứng ZEN: nguồn cấp, đầu vào/ra, sơ đồ đấu dây và module mở rộng.</div>
+            <div class="chapter-card__arrow">Bắt đầu học →</div>
+        </a>
+        <a href="chapter-3.html" class="chapter-card" style="animation-delay: 0.16s">
+            <div class="chapter-card__icon">📟</div>
+            <div class="chapter-card__number">Chương 3</div>
+            <div class="chapter-card__title">Giao diện LCD & Phím bấm</div>
+            <div class="chapter-card__desc">Hướng dẫn sử dụng màn hình LCD, các phím điều khiển và menu hệ thống trên ZEN.</div>
+            <div class="chapter-card__arrow">Bắt đầu học →</div>
+        </a>
+        <a href="chapter-4.html" class="chapter-card" style="animation-delay: 0.24s">
+            <div class="chapter-card__icon">📐</div>
+            <div class="chapter-card__number">Chương 4</div>
+            <div class="chapter-card__title">Lập trình Ladder cơ bản</div>
+            <div class="chapter-card__desc">Hiểu nguyên lý lập trình Ladder Logic: tiếp điểm NO/NC, cuộn dây, cổng logic AND/OR/NOT.</div>
+            <div class="chapter-card__arrow">Bắt đầu học →</div>
+        </a>
+        <a href="chapter-5.html" class="chapter-card" style="animation-delay: 0.32s">
+            <div class="chapter-card__icon">⏱️</div>
+            <div class="chapter-card__number">Chương 5</div>
+            <div class="chapter-card__title">Timer (Bộ định thì)</div>
+            <div class="chapter-card__desc">Sử dụng các loại Timer trong ZEN: On-Delay, Off-Delay, Weekly Timer và cách cài đặt thời gian.</div>
+            <div class="chapter-card__arrow">Bắt đầu học →</div>
+        </a>
+        <a href="chapter-6.html" class="chapter-card" style="animation-delay: 0.4s">
+            <div class="chapter-card__icon">🔢</div>
+            <div class="chapter-card__number">Chương 6</div>
+            <div class="chapter-card__title">Counter (Bộ đếm)</div>
+            <div class="chapter-card__desc">Sử dụng bộ đếm trong ZEN: Up Counter, Down Counter, ứng dụng đếm sản phẩm và chu kỳ.</div>
+            <div class="chapter-card__arrow">Bắt đầu học →</div>
+        </a>
+        <a href="chapter-7.html" class="chapter-card" style="animation-delay: 0.48s">
+            <div class="chapter-card__icon">🔒</div>
+            <div class="chapter-card__number">Chương 7</div>
+            <div class="chapter-card__title">Lệnh SET/RESET & Mạch tự giữ</div>
+            <div class="chapter-card__desc">Sử dụng lệnh SET/RESET để tạo mạch tự giữ (latch), ứng dụng điều khiển ON/OFF bằng 2 nút nhấn.</div>
+            <div class="chapter-card__arrow">Bắt đầu học →</div>
+        </a>
+        <a href="chapter-8.html" class="chapter-card" style="animation-delay: 0.56s">
+            <div class="chapter-card__icon">📊</div>
+            <div class="chapter-card__number">Chương 8</div>
+            <div class="chapter-card__title">Analog Input & So sánh</div>
+            <div class="chapter-card__desc">Sử dụng đầu vào Analog 0-10V, lệnh so sánh (Compare) để điều khiển theo giá trị tương tự.</div>
+            <div class="chapter-card__arrow">Bắt đầu học →</div>
+        </a>
+        <a href="chapter-9.html" class="chapter-card" style="animation-delay: 0.64s">
+            <div class="chapter-card__icon">💻</div>
+            <div class="chapter-card__number">Chương 9</div>
+            <div class="chapter-card__title">Phần mềm ZEN Support</div>
+            <div class="chapter-card__desc">Hướng dẫn cài đặt và sử dụng ZEN Support Software để lập trình trên PC, mô phỏng và nạp chương trình.</div>
+            <div class="chapter-card__arrow">Bắt đầu học →</div>
+        </a>
+        <a href="chapter-10.html" class="chapter-card" style="animation-delay: 0.72s">
+            <div class="chapter-card__icon">🎯</div>
+            <div class="chapter-card__number">Chương 10</div>
+            <div class="chapter-card__title">Bài tập tổng hợp</div>
+            <div class="chapter-card__desc">Tổng hợp các bài tập thực hành từ cơ bản đến nâng cao, áp dụng toàn bộ kiến thức đã học.</div>
+            <div class="chapter-card__arrow">Bắt đầu học →</div>
+        </a>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Giáo Trình Đào Tạo Omron ZEN. Được xây dựng phục vụ đào tạo nội bộ ⚡</p>
+    </footer>
+
+    <script src="static/js/app.js"></script>
+</body>
+</html>

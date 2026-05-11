@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Giáo trình đào tạo lập trình và điều chỉnh PLC Omron ZEN - 10 chương từ cơ bản đến nâng cao.">
+    <title>Chương 7: Lệnh SET/RESET & Mạch tự giữ — Giáo Trình Omron ZEN</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <script>
+        if (sessionStorage.getItem('zen_logged_in') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <a href="index.html" class="navbar__brand">
+            <span class="logo-icon">ZEN</span>
+            <span>Giáo Trình Omron ZEN</span>
+        </a>
+        <div class="navbar__nav">
+            <a href="index.html" class="navbar__link ">Trang chủ</a>
+            <a href="chapter-1.html" class="navbar__link navbar__link--active">Bắt đầu học</a>
+            <a href="login.html" class="navbar__link navbar__link--logout" title="Đăng xuất">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Đăng xuất
+            </a>
+        </div>
+    </nav>
+
+    
+<!-- Sidebar Overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="chapter-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__title">Mục lục</div>
+        <ul class="sidebar__list">
+            
+            <li>
+                <a href="chapter-1.html" class="sidebar__link ">
+                    <span class="sidebar__link-num">1</span>
+                    <span class="sidebar__link-icon">🔌</span>
+                    <span>Giới thiệu Omron ZEN</span>
+                </a>
+            </li>
+            <li>
+                <a href="chapter-2.html" class="sidebar__link ">
+                    <span class="sidebar__link-num">2</span>
+                    <span class="sidebar__link-icon">🔧</span>
+                    <span>Phần cứng & Đấu nối</span>
+                </a>
+            </li>
+            <li>
+                <a href="chapter-3.html" class="sidebar__link ">
+                    <span class="sidebar__link-num">3</span>
+                    <span class="sidebar__link-icon">📟</span>
+                    <span>Giao diện LCD & Phím bấm</span>
+                </a>
+            </li>
+            <li>
+                <a href="chapter-4.html" class="sidebar__link ">
+                    <span class="sidebar__link-num">4</span>
+                    <span class="sidebar__link-icon">📐</span>
+                    <span>Lập trình Ladder cơ bản</span>
+                </a>
+            </li>
+            <li>
+                <a href="chapter-5.html" class="sidebar__link ">
+                    <span class="sidebar__link-num">5</span>
+                    <span class="sidebar__link-icon">⏱️</span>
+                    <span>Timer (Bộ định thì)</span>
+                </a>
+            </li>
+            <li>
+                <a href="chapter-6.html" class="sidebar__link ">
+                    <span class="sidebar__link-num">6</span>
+                    <span class="sidebar__link-icon">🔢</span>
+                    <span>Counter (Bộ đếm)</span>
+                </a>
+            </li>
+            <li>
+                <a href="chapter-7.html" class="sidebar__link sidebar__link--active">
+                    <span class="sidebar__link-num">7</span>
+                    <span class="sidebar__link-icon">🔒</span>
+                    <span>Lệnh SET/RESET & Mạch tự giữ</span>
+                </a>
+            </li>
+            <li>
+                <a href="chapter-8.html" class="sidebar__link ">
+                    <span class="sidebar__link-num">8</span>
+                    <span class="sidebar__link-icon">📊</span>
+                    <span>Analog Input & So sánh</span>
+                </a>
+            </li>
+            <li>
+                <a href="chapter-9.html" class="sidebar__link ">
+                    <span class="sidebar__link-num">9</span>
+                    <span class="sidebar__link-icon">💻</span>
+                    <span>Phần mềm ZEN Support</span>
+                </a>
+            </li>
+            <li>
+                <a href="chapter-10.html" class="sidebar__link ">
+                    <span class="sidebar__link-num">10</span>
+                    <span class="sidebar__link-icon">🎯</span>
+                    <span>Bài tập tổng hợp</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Content -->
+    <main class="chapter-content">
+        <!-- Header -->
+        <div class="chapter-content__header">
+            <div class="chapter-content__badge">📖 Chương 7</div>
+            <h1 class="chapter-content__title">Lệnh SET/RESET & Mạch tự giữ</h1>
+            <p class="chapter-content__desc">Sử dụng lệnh SET/RESET để tạo mạch tự giữ (latch), ứng dụng điều khiển ON/OFF bằng 2 nút nhấn.</p>
+        </div>
+
+        <!-- Sections -->
+        
+        <div class="content-section">
+            
+            <h2 class="section-title">
+                <span class="section-title__icon section-title__icon--theory">
+                    📘
+                </span>
+                Mạch tự giữ (Latch) là gì?
+            </h2>
+            <div class="content-body">
+                
+<p>Trong thực tế, nhiều ứng dụng yêu cầu: <strong>nhấn nút START → thiết bị chạy liên tục, nhấn nút STOP → thiết bị dừng</strong>. 
+Đây chính là mạch <em>tự giữ</em> (latch / self-holding).</p>
+
+<p>ZEN hỗ trợ 2 cách tạo mạch tự giữ:</p>
+<ul>
+    <li><strong>Cách 1:</strong> Dùng tiếp điểm tự giữ (self-holding contact)</li>
+    <li><strong>Cách 2:</strong> Dùng lệnh SET / RESET</li>
+</ul>
+
+            </div>
+        </div>
+        <div class="content-section">
+            
+            <h2 class="section-title">
+                <span class="section-title__icon section-title__icon--diagram">
+                    📐
+                </span>
+                Cách 1: Mạch tự giữ bằng tiếp điểm
+            </h2>
+            <div class="content-body">
+                
+<div class="diagram-container">
+    <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" style="max-width:680px">
+        <text x="350" y="22" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="600" font-family="Inter">Mạch tự giữ (Self-Holding Circuit)</text>
+        
+        <line x1="40" y1="40" x2="40" y2="190" stroke="#f97316" stroke-width="3"/>
+        <line x1="620" y1="40" x2="620" y2="190" stroke="#f97316" stroke-width="3"/>
+        
+        <!-- Main line -->
+        <line x1="40" y1="80" x2="120" y2="80" stroke="#94a3b8" stroke-width="2"/>
+        
+        <!-- I0 - START (NO) - upper branch -->
+        <line x1="120" y1="80" x2="120" y2="65" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="120" y1="65" x2="160" y2="65" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="160" y1="45" x2="160" y2="85" stroke="#3b82f6" stroke-width="2"/>
+        <line x1="200" y1="45" x2="200" y2="85" stroke="#3b82f6" stroke-width="2"/>
+        <text x="180" y="40" text-anchor="middle" fill="#60a5fa" font-size="11" font-weight="600" font-family="monospace">I0</text>
+        <text x="180" y="100" text-anchor="middle" fill="#64748b" font-size="8" font-family="Inter">(START)</text>
+        <line x1="200" y1="65" x2="280" y2="65" stroke="#94a3b8" stroke-width="2"/>
+        
+        <!-- Q0 self-hold - lower branch -->
+        <line x1="120" y1="80" x2="120" y2="140" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="120" y1="140" x2="160" y2="140" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="160" y1="120" x2="160" y2="160" stroke="#10b981" stroke-width="2"/>
+        <line x1="200" y1="120" x2="200" y2="160" stroke="#10b981" stroke-width="2"/>
+        <text x="180" y="115" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="600" font-family="monospace">Q0</text>
+        <text x="180" y="175" text-anchor="middle" fill="#64748b" font-size="8" font-family="Inter">(Tự giữ)</text>
+        <line x1="200" y1="140" x2="280" y2="140" stroke="#94a3b8" stroke-width="2"/>
+        
+        <!-- Merge -->
+        <line x1="280" y1="65" x2="280" y2="140" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="280" y1="80" x2="350" y2="80" stroke="#94a3b8" stroke-width="2"/>
+        
+        <!-- I1 - STOP (NC) -->
+        <line x1="350" y1="60" x2="350" y2="100" stroke="#ef4444" stroke-width="2"/>
+        <line x1="390" y1="60" x2="390" y2="100" stroke="#ef4444" stroke-width="2"/>
+        <line x1="355" y1="95" x2="385" y2="65" stroke="#ef4444" stroke-width="2"/>
+        <text x="370" y="55" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="600" font-family="monospace">I1</text>
+        <text x="370" y="115" text-anchor="middle" fill="#64748b" font-size="8" font-family="Inter">(STOP - NC)</text>
+        
+        <line x1="390" y1="80" x2="490" y2="80" stroke="#94a3b8" stroke-width="2"/>
+        
+        <!-- Coil Q0 -->
+        <circle cx="530" cy="80" r="18" fill="none" stroke="#10b981" stroke-width="2"/>
+        <text x="530" y="85" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="600" font-family="monospace">Q0</text>
+        <text x="530" y="115" text-anchor="middle" fill="#64748b" font-size="8" font-family="Inter">(Motor)</text>
+        
+        <line x1="548" y1="80" x2="620" y2="80" stroke="#94a3b8" stroke-width="2"/>
+    </svg>
+    <div class="diagram-caption">Hình 7.1 — Mạch tự giữ: I0=START, I1=STOP, Q0=Motor</div>
+</div>
+
+<div class="note-box note-box--tip">
+    <div class="note-title">💡 Nguyên lý hoạt động</div>
+    <ol>
+        <li>Nhấn <strong>I0 (START)</strong> → Q0 ON → Motor chạy</li>
+        <li>Thả I0 → tiếp điểm Q0 (nhánh dưới) <strong>tự giữ</strong> dòng → Motor vẫn chạy</li>
+        <li>Nhấn <strong>I1 (STOP)</strong> → tiếp điểm NC mở → cắt dòng → Q0 OFF → Motor dừng</li>
+    </ol>
+</div>
+
+            </div>
+        </div>
+        <div class="content-section">
+            
+            <h2 class="section-title">
+                <span class="section-title__icon section-title__icon--diagram">
+                    📐
+                </span>
+                Cách 2: Dùng lệnh SET / RESET
+            </h2>
+            <div class="content-body">
+                
+<p>Cách đơn giản hơn — dùng <strong>SET Coil</strong> và <strong>RESET Coil</strong>:</p>
+
+<div class="diagram-container">
+    <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" style="max-width:580px">
+        <text x="300" y="20" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="600" font-family="Inter">Lệnh SET / RESET</text>
+        
+        <line x1="40" y1="35" x2="40" y2="180" stroke="#f97316" stroke-width="3"/>
+        <line x1="530" y1="35" x2="530" y2="180" stroke="#f97316" stroke-width="3"/>
+        
+        <!-- Rung 1: I0 → SET Q0 -->
+        <text x="40" y="50" fill="#64748b" font-size="9" font-family="Inter">Rung 1</text>
+        <line x1="40" y1="75" x2="140" y2="75" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="140" y1="55" x2="140" y2="95" stroke="#3b82f6" stroke-width="2"/>
+        <line x1="180" y1="55" x2="180" y2="95" stroke="#3b82f6" stroke-width="2"/>
+        <text x="160" y="50" text-anchor="middle" fill="#60a5fa" font-size="11" font-weight="600" font-family="monospace">I0</text>
+        <line x1="180" y1="75" x2="350" y2="75" stroke="#94a3b8" stroke-width="2"/>
+        
+        <!-- SET Coil -->
+        <circle cx="400" cy="75" r="18" fill="none" stroke="#10b981" stroke-width="2"/>
+        <text x="400" y="72" text-anchor="middle" fill="#10b981" font-size="9" font-weight="700" font-family="monospace">S</text>
+        <text x="400" y="84" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="600" font-family="monospace">Q0</text>
+        <line x1="418" y1="75" x2="530" y2="75" stroke="#94a3b8" stroke-width="2"/>
+        
+        <text x="460" y="60" fill="#10b981" font-size="9" font-family="Inter">← SET (Bật + giữ)</text>
+        
+        <!-- Rung 2: I1 → RESET Q0 -->
+        <text x="40" y="120" fill="#64748b" font-size="9" font-family="Inter">Rung 2</text>
+        <line x1="40" y1="150" x2="140" y2="150" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="140" y1="130" x2="140" y2="170" stroke="#3b82f6" stroke-width="2"/>
+        <line x1="180" y1="130" x2="180" y2="170" stroke="#3b82f6" stroke-width="2"/>
+        <text x="160" y="125" text-anchor="middle" fill="#60a5fa" font-size="11" font-weight="600" font-family="monospace">I1</text>
+        <line x1="180" y1="150" x2="350" y2="150" stroke="#94a3b8" stroke-width="2"/>
+        
+        <!-- RESET Coil -->
+        <circle cx="400" cy="150" r="18" fill="none" stroke="#ef4444" stroke-width="2"/>
+        <text x="400" y="147" text-anchor="middle" fill="#ef4444" font-size="9" font-weight="700" font-family="monospace">R</text>
+        <text x="400" y="159" text-anchor="middle" fill="#fca5a5" font-size="9" font-weight="600" font-family="monospace">Q0</text>
+        <line x1="418" y1="150" x2="530" y2="150" stroke="#94a3b8" stroke-width="2"/>
+        
+        <text x="460" y="140" fill="#ef4444" font-size="9" font-family="Inter">← RESET (Tắt)</text>
+    </svg>
+    <div class="diagram-caption">Hình 7.2 — SET/RESET: I0 bật Q0, I1 tắt Q0</div>
+</div>
+
+<div class="note-box note-box--info">
+    <div class="note-title">ℹ️ So sánh 2 phương pháp</div>
+    <table>
+        <thead><tr><th>Tiêu chí</th><th>Tự giữ</th><th>SET/RESET</th></tr></thead>
+        <tbody>
+            <tr><td>Độ phức tạp</td><td>Phức tạp hơn</td><td>Đơn giản hơn</td></tr>
+            <tr><td>Số rung cần</td><td>1 rung (nhưng nhiều nhánh)</td><td>2 rung riêng biệt</td></tr>
+            <tr><td>Ưu tiên</td><td>STOP ưu tiên (NC nối tiếp)</td><td>Lệnh sau ưu tiên</td></tr>
+            <tr><td>Ứng dụng</td><td>Mạch START/STOP chuẩn</td><td>Điều khiển đơn giản</td></tr>
+        </tbody>
+    </table>
+</div>
+
+            </div>
+        </div>
+        <div class="content-section">
+            
+            <h2 class="section-title">
+                <span class="section-title__icon section-title__icon--exercise">
+                    ✏️
+                </span>
+                Ví dụ: Điều khiển Motor 2 nút nhấn
+            </h2>
+            <div class="content-body">
+                
+<div class="exercise-card">
+    <div class="exercise-card__header">
+        <span class="exercise-card__num">BT</span>
+        <span class="exercise-card__title">Bài tập: Điều khiển Motor bằng 2 nút START/STOP</span>
+        <span class="exercise-card__toggle">▼</span>
+    </div>
+    <div class="exercise-card__body">
+        <div class="exercise-card__content">
+            <p><strong>Yêu cầu:</strong></p>
+            <ul>
+                <li>I0 = Nút START (NO — thường mở)</li>
+                <li>I1 = Nút STOP (NC — thường đóng — nút dừng khẩn cấp)</li>
+                <li>Q0 = Motor chính</li>
+                <li>Q1 = Đèn báo motor đang chạy</li>
+            </ul>
+            <p><strong>Hoạt động mong muốn:</strong></p>
+            <ol>
+                <li>Nhấn START → Motor chạy, đèn sáng</li>
+                <li>Thả START → Motor vẫn chạy (tự giữ)</li>
+                <li>Nhấn STOP → Motor dừng, đèn tắt</li>
+            </ol>
+            <div class="note-box note-box--tip">
+                <div class="note-title">💡 Gợi ý</div>
+                <p>Dùng mạch tự giữ cho Q0, sau đó dùng tiếp điểm Q0 để điều khiển Q1 (đèn báo).</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+            </div>
+        </div>
+
+        <!-- Prev/Next Navigation -->
+        <div class="chapter-nav">
+            
+            <a href="chapter-6.html" class="chapter-nav__item">
+                <span class="chapter-nav__label">← Chương trước</span>
+                <span class="chapter-nav__title">Counter (Bộ đếm)</span>
+            </a>
+            
+            <a href="chapter-8.html" class="chapter-nav__item chapter-nav__item--next">
+                <span class="chapter-nav__label">Chương tiếp →</span>
+                <span class="chapter-nav__title">Analog Input & So sánh</span>
+            </a>
+        </div>
+    </main>
+</div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Giáo Trình Đào Tạo Omron ZEN. Được xây dựng phục vụ đào tạo nội bộ ⚡</p>
+    </footer>
+
+    <script src="static/js/app.js"></script>
+</body>
+</html>

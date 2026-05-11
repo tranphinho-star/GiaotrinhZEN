@@ -29,3 +29,5 @@ pdfs/
 
 # Scratch files
 scratch/
+
+# Keep docs/ for GitHub Pages (do NOT ignore)
