@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Giáo Trình Đào Tạo Omron ZEN{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero__badge">
+        <span class="dot"></span>
+        Phiên bản 2026 — Giáo trình đào tạo nội bộ
+    </div>
+    <h1 class="hero__title">
+        Đào Tạo Lập Trình<br>
+        <span class="gradient-text">Omron ZEN</span>
+    </h1>
+    <p class="hero__subtitle">
+        Giáo trình toàn diện gồm 10 chương — từ giới thiệu phần cứng, lập trình Ladder Logic,
+        đến ứng dụng Timer/Counter và phần mềm ZEN Support Software.
+        Mỗi chương có sơ đồ minh họa chi tiết và bài tập thực hành.
+    </p>
+    <div class="hero__stats">
+        <div class="hero__stat">
+            <div class="hero__stat-number">10</div>
+            <div class="hero__stat-label">Chương</div>
+        </div>
+        <div class="hero__stat">
+            <div class="hero__stat-number">50+</div>
+            <div class="hero__stat-label">Sơ đồ</div>
+        </div>
+        <div class="hero__stat">
+            <div class="hero__stat-number">20+</div>
+            <div class="hero__stat-label">Bài tập</div>
+        </div>
+    </div>
+</section>
+
+<!-- Chapters Grid -->
+<section class="chapters-section">
+    <div class="section-header">
+        <h2 class="section-header__title">📚 Danh sách chương</h2>
+        <p class="section-header__subtitle">Chọn chương để bắt đầu học. Khuyến khích học theo thứ tự từ chương 1.</p>
+    </div>
+    <div class="chapters-grid">
+        {% for ch in chapters %}
+        <a href="{{ url_for('chapter', chapter_id=ch.id) }}" class="chapter-card" style="animation-delay: {{ loop.index0 * 0.08 }}s">
+            <div class="chapter-card__icon">{{ ch.icon }}</div>
+            <div class="chapter-card__number">Chương {{ ch.id }}</div>
+            <div class="chapter-card__title">{{ ch.title }}</div>
+            <div class="chapter-card__desc">{{ ch.description }}</div>
+            <div class="chapter-card__arrow">Bắt đầu học →</div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

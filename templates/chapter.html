@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Chương {{ chapter.id }}: {{ chapter.title }} — Giáo Trình Omron ZEN{% endblock %}
+
+{% block content %}
+<!-- Sidebar Overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="chapter-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__title">Mục lục</div>
+        <ul class="sidebar__list">
+            {% for ch in chapters %}
+            <li>
+                <a href="{{ url_for('chapter', chapter_id=ch.id) }}"
+                   class="sidebar__link {% if ch.id == chapter.id %}sidebar__link--active{% endif %}">
+                    <span class="sidebar__link-num">{{ ch.id }}</span>
+                    <span class="sidebar__link-icon">{{ ch.icon }}</span>
+                    <span>{{ ch.title }}</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </aside>
+
+    <!-- Content -->
+    <main class="chapter-content">
+        <!-- Header -->
+        <div class="chapter-content__header">
+            <div class="chapter-content__badge">📖 Chương {{ chapter.id }}</div>
+            <h1 class="chapter-content__title">{{ chapter.title }}</h1>
+            <p class="chapter-content__desc">{{ chapter.description }}</p>
+        </div>
+
+        <!-- Sections -->
+        {% for section in chapter.sections %}
+        <div class="content-section">
+            {% if section.title %}
+            <h2 class="section-title">
+                <span class="section-title__icon section-title__icon--{{ section.type }}">
+                    {% if section.type == 'theory' %}📘
+                    {% elif section.type == 'diagram' %}📐
+                    {% elif section.type == 'exercise' %}✏️
+                    {% elif section.type == 'note' %}💡
+                    {% else %}📄{% endif %}
+                </span>
+                {{ section.title }}
+            </h2>
+            {% endif %}
+            <div class="content-body">
+                {{ section.content | safe }}
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- Prev/Next Navigation -->
+        <div class="chapter-nav">
+            {% if prev_chapter %}
+            <a href="{{ url_for('chapter', chapter_id=prev_chapter.id) }}" class="chapter-nav__item">
+                <span class="chapter-nav__label">← Chương trước</span>
+                <span class="chapter-nav__title">{{ prev_chapter.title }}</span>
+            </a>
+            {% else %}
+            <div class="chapter-nav__item" style="visibility:hidden"></div>
+            {% endif %}
+
+            {% if next_chapter %}
+            <a href="{{ url_for('chapter', chapter_id=next_chapter.id) }}" class="chapter-nav__item chapter-nav__item--next">
+                <span class="chapter-nav__label">Chương tiếp →</span>
+                <span class="chapter-nav__title">{{ next_chapter.title }}</span>
+            </a>
+            {% else %}
+            <div class="chapter-nav__item" style="visibility:hidden"></div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+{% endblock %}
